@@ -1390,6 +1390,137 @@ body.technical-theme .social-icon:hover svg {
     filter: drop-shadow(0 0 15px var(--color-gold));
 }
 
+/* Work With Me Form */
+.work-section {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 2rem 5rem 10rem;
+}
+
+.work-lede {
+    font-family: var(--body);
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--color-charcoal);
+    padding-bottom: 3rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(180, 147, 94, 0.3);
+}
+
+body.technical-theme .work-lede {
+    color: var(--color-warm-white);
+    font-family: var(--mono);
+    border-bottom-color: rgba(0, 255, 65, 0.3);
+}
+
+.form-field {
+    margin-bottom: 2.5rem;
+}
+
+.form-field label {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-brown);
+    margin-bottom: 0.75rem;
+}
+
+.form-field input[type="email"],
+.form-field textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--color-tan);
+    background: transparent;
+    padding: 0.75rem 0;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--color-dark);
+    border-radius: 0;
+    transition: border-color 0.3s ease;
+}
+
+body.technical-theme .form-field input[type="email"],
+body.technical-theme .form-field textarea {
+    color: var(--color-warm-white);
+    font-family: var(--mono);
+    font-size: 1rem;
+}
+
+.form-field textarea {
+    min-height: 160px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-bottom-color: var(--color-gold);
+}
+
+.form-field ::placeholder {
+    color: #b5b5b5;
+}
+
+.hp {
+    position: absolute;
+    left: -9999px;
+}
+
+.form-status {
+    margin-top: 1.5rem;
+    font-family: var(--body);
+    font-size: 1rem;
+    line-height: 1.6;
+    min-height: 1.6em;
+    color: var(--color-charcoal);
+}
+
+body.technical-theme .form-status {
+    color: var(--color-warm-white);
+    font-family: var(--mono);
+}
+
+.form-status.error {
+    color: #a33;
+}
+
+.form-thanks {
+    display: none;
+}
+
+.form-thanks h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-dark);
+}
+
+.form-thanks p {
+    font-family: var(--body);
+    color: var(--color-charcoal);
+    line-height: 1.7;
+}
+
+body.technical-theme .form-thanks h2 {
+    color: var(--color-warm-white);
+    font-family: var(--mono);
+}
+
+body.technical-theme .form-thanks p {
+    color: var(--color-warm-white);
+    font-family: var(--mono);
+}
+
+@media (max-width: 768px) {
+    .work-section {
+        padding: 1rem 2rem 6rem;
+    }
+}
+
 /* Footer */
 footer {
     background: var(--color-charcoal);
