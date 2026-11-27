@@ -45,14 +45,7 @@
     <section class="work-section">
         <p class="work-lede">Tell me what you're building.</p>
 
-        <form id="intake" action="https://api.web3forms.com/submit" method="POST">
-            <!-- Paste your Web3Forms access key here (see setup notes) -->
-            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
-            <input type="hidden" name="subject" value="New inquiry from grush.studio">
-            <input type="hidden" name="from_name" value="grush.studio Work With Me">
-            <!-- Spam honeypot: bots fill it, people never see it -->
-            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
-
+        <form id="intake">
             <div class="form-field">
                 <label for="email">Email</label>
                 <input type="email" id="email" name="email" placeholder="you@brand.com" required>
@@ -63,14 +56,9 @@
                 <textarea id="message" name="message" placeholder="What are we accomplishing?" required></textarea>
             </div>
 
-            <button type="submit" id="submit" class="btn btn-primary">Send</button>
-            <p class="form-status" id="status" role="status" aria-live="polite"></p>
+            <button type="submit" id="submit" class="btn btn-primary">Open Email</button>
+            <p class="form-status" id="status">This opens your email app with your message pre-filled — or email me directly at <a href="mailto:rush.grif@gmail.com">rush.grif@gmail.com</a>.</p>
         </form>
-
-        <div class="form-thanks" id="thanks">
-            <h2>Thank you.</h2>
-            <p>Your message is in. I'll get back to you soon.</p>
-        </div>
     </section>
 
     <!-- Footer -->
@@ -81,35 +69,14 @@
     <script src="script.js"></script>
     <script>
         const form = document.getElementById('intake');
-        const statusEl = document.getElementById('status');
-        const button = document.getElementById('submit');
 
-        form.addEventListener('submit', async (e) => {
+        form.addEventListener('submit', (e) => {
             e.preventDefault();
-            statusEl.textContent = '';
-            statusEl.classList.remove('error');
-            button.disabled = true;
-            button.textContent = 'Sending';
-
-            try {
-                const res = await fetch(form.action, {
-                    method: 'POST',
-                    headers: { 'Accept': 'application/json' },
-                    body: new FormData(form)
-                });
-                const data = await res.json();
-                if (res.ok && data.success) {
-                    form.style.display = 'none';
-                    document.getElementById('thanks').style.display = 'block';
-                } else {
-                    throw new Error(data.message || 'Something went wrong.');
-                }
-            } catch (err) {
-                statusEl.textContent = 'That didn’t go through. Please try again, or email me directly.';
-                statusEl.classList.add('error');
-                button.disabled = false;
-                button.textContent = 'Send';
-            }
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const subject = 'New inquiry from grush.studio';
+            const body = `From: ${email}\n\n${message}`;
+            window.location.href = `mailto:rush.grif@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         });
     </script>
 </body>

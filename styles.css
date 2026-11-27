@@ -1464,11 +1464,6 @@ body.technical-theme .form-field textarea {
     color: #b5b5b5;
 }
 
-.hp {
-    position: absolute;
-    left: -9999px;
-}
-
 .form-status {
     margin-top: 1.5rem;
     font-family: var(--body);
@@ -1483,36 +1478,8 @@ body.technical-theme .form-status {
     font-family: var(--mono);
 }
 
-.form-status.error {
-    color: #a33;
-}
-
-.form-thanks {
-    display: none;
-}
-
-.form-thanks h2 {
-    font-family: var(--serif);
-    font-weight: 500;
-    font-size: 1.8rem;
-    margin-bottom: 0.75rem;
-    color: var(--color-dark);
-}
-
-.form-thanks p {
-    font-family: var(--body);
-    color: var(--color-charcoal);
-    line-height: 1.7;
-}
-
-body.technical-theme .form-thanks h2 {
-    color: var(--color-warm-white);
-    font-family: var(--mono);
-}
-
-body.technical-theme .form-thanks p {
-    color: var(--color-warm-white);
-    font-family: var(--mono);
+.form-status a {
+    color: var(--color-gold);
 }
 
 @media (max-width: 768px) {
