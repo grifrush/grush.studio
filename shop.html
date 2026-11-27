@@ -36,8 +36,79 @@
     <section class="page-header">
         <div class="page-header-content">
             <div class="hero-label">Shop</div>
-            <!-- Placeholder copy - update when the shop is ready -->
-            <h1 class="page-title">Prints Coming Soon</h1>
+            <h1 class="page-title">Prints</h1>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section class="shop-section">
+        <!-- Placeholder copy - update when real prints/pricing are set -->
+        <p class="shop-lede">Limited edition prints from the work featured here. Archival paper, shipped worldwide.</p>
+
+        <!-- Each print-card is a placeholder: swap the image, title, sizes, and
+             Stripe Payment Link URLs (the select option values and the
+             print-buy-btn href) once real prints are ready. One Payment Link
+             per size, created in the Stripe Dashboard. -->
+        <div class="print-grid">
+            <div class="print-card">
+                <div class="print-image">
+                    <div class="print-placeholder">
+                        <span class="placeholder-icon">🖼️</span>
+                    </div>
+                </div>
+                <div class="print-info">
+                    <h3 class="print-title">Untitled Print 01</h3>
+                    <div class="print-size-field">
+                        <label for="size-1">Size</label>
+                        <select id="size-1" class="print-size-select" data-print="1">
+                            <option value="https://buy.stripe.com/REPLACE_PRINT1_8X10">8" x 10" — $45</option>
+                            <option value="https://buy.stripe.com/REPLACE_PRINT1_11X14">11" x 14" — $65</option>
+                            <option value="https://buy.stripe.com/REPLACE_PRINT1_16X20">16" x 20" — $95</option>
+                        </select>
+                    </div>
+                    <a href="https://buy.stripe.com/REPLACE_PRINT1_8X10" class="btn btn-primary print-buy-btn" data-print="1">Buy Print</a>
+                </div>
+            </div>
+
+            <div class="print-card">
+                <div class="print-image">
+                    <div class="print-placeholder">
+                        <span class="placeholder-icon">🖼️</span>
+                    </div>
+                </div>
+                <div class="print-info">
+                    <h3 class="print-title">Untitled Print 02</h3>
+                    <div class="print-size-field">
+                        <label for="size-2">Size</label>
+                        <select id="size-2" class="print-size-select" data-print="2">
+                            <option value="https://buy.stripe.com/REPLACE_PRINT2_8X10">8" x 10" — $45</option>
+                            <option value="https://buy.stripe.com/REPLACE_PRINT2_11X14">11" x 14" — $65</option>
+                            <option value="https://buy.stripe.com/REPLACE_PRINT2_16X20">16" x 20" — $95</option>
+                        </select>
+                    </div>
+                    <a href="https://buy.stripe.com/REPLACE_PRINT2_8X10" class="btn btn-primary print-buy-btn" data-print="2">Buy Print</a>
+                </div>
+            </div>
+
+            <div class="print-card">
+                <div class="print-image">
+                    <div class="print-placeholder">
+                        <span class="placeholder-icon">🖼️</span>
+                    </div>
+                </div>
+                <div class="print-info">
+                    <h3 class="print-title">Untitled Print 03</h3>
+                    <div class="print-size-field">
+                        <label for="size-3">Size</label>
+                        <select id="size-3" class="print-size-select" data-print="3">
+                            <option value="https://buy.stripe.com/REPLACE_PRINT3_8X10">8" x 10" — $45</option>
+                            <option value="https://buy.stripe.com/REPLACE_PRINT3_11X14">11" x 14" — $65</option>
+                            <option value="https://buy.stripe.com/REPLACE_PRINT3_16X20">16" x 20" — $95</option>
+                        </select>
+                    </div>
+                    <a href="https://buy.stripe.com/REPLACE_PRINT3_8X10" class="btn btn-primary print-buy-btn" data-print="3">Buy Print</a>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -47,5 +118,16 @@
     </footer>
 
     <script src="script.js"></script>
+    <script>
+        document.querySelectorAll('.print-size-select').forEach((select) => {
+            select.addEventListener('change', () => {
+                const printId = select.dataset.print;
+                const buyBtn = document.querySelector(`.print-buy-btn[data-print="${printId}"]`);
+                if (buyBtn) {
+                    buyBtn.href = select.value;
+                }
+            });
+        });
+    </script>
 </body>
 </html>
